@@ -1,1 +1,5 @@
-export class CreatePatrocinadorDto {}
+export class CreatePatrocinadorDto {
+    Nombre: string;
+    Correo: string;
+    Telefono: number;
+}

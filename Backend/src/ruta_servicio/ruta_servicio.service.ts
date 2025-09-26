@@ -12,7 +12,10 @@ export class RutaServicioService {
 
   create(body: any) {
     return this.prisma.ruta_servicio.create({
-      data: body
+      data: {
+          Id_ruta  : body.Id_ruta,
+          Id_servicio : body.Id_servicio
+      }
     })
   }
 

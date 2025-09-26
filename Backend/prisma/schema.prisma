@@ -15,75 +15,90 @@ datasource db {
 }
 
 model ruta {
-  Id_ruta Int @id @default(autoincrement())
-  Placas String
-  Hora_Salida DateTime @default(now())
-  Hora_Entrada DateTime @default(now())
-  Id_usuario Int
-  usuario usuarios @relation(fields: [Id_usuario], references: [id_usuario])
-  asesor_ruta asesor_ruta[] // Added opposite relation field
-
+  Id_ruta       Int            @id @default(autoincrement())
+  Placas        String
+  Hora_Salida   DateTime       @default(now())
+  Hora_Entrada  DateTime       @default(now())
+  Id_usuario    Int
+  usuario       usuarios       @relation(fields: [Id_usuario], references: [Id_usuario])
+  asesor_ruta   asesor_ruta[]
   ruta_servicio ruta_servicio[]
 }
 
-model asesor_ruta{
-  Id_asesor  Int @id @default(autoincrement())
-  Nombre String
-  Apellido String
-  Telefono Int
-  Id_ruta Int
-  ruta ruta @relation(fields: [Id_ruta], references: [Id_ruta])
+model asesor_ruta {
+  Id_asesor Int     @id @default(autoincrement())
+  Codigo    String  @unique
+  Id_ruta   Int
+  ruta      ruta    @relation(fields: [Id_ruta], references: [Id_ruta])
 }
 
 model usuarios {
-  id_usuario Int @id @default(autoincrement())
-  Tip_usuario String
-  Nom_completo String
-  direccion String
-  Correo String
-  Telefono Int
-  Id_empresa Int
-  empresa empresa @relation(fields: [Id_empresa], references: [id_empresa])
+  Id_usuario   Int        @id @default(autoincrement())
+  Nombre       String
+  Apellido     String
+  Telefono     Int
+  Direccion    String
+  Correo       String     @unique
+  Contraseña   String
+  Id_empresa   Int
+  Id_rol       Int @default(2)
+
+  empresa empresa @relation(fields: [Id_empresa], references: [Id_empresa])
+  rol     roles   @relation(fields: [Id_rol], references: [Id_rol])
+
   ruta ruta[]
 }
 
+model roles {
+  Id_rol Int    @id @default(autoincrement())
+  Nombre_rol String @unique // admin, empleado, asesor_de_ruta, patrocinador, conductor
+  
+  usuarios usuarios[]
+}
+
 model patrocinador {
-  Id_patrocina Int @id @default(autoincrement())
-  Nombre String
-  Monto_pago Int
-  Metodo_pago String
-  empresa empresa @relation(fields: [Id_patrocina], references: [id_empresa])
+  Id_patrocina Int    @id @default(autoincrement())
+  Nombre       String
+  Correo      String @unique
+  Telefono     Int
+  Id_empresa   Int
+
+  empresa empresa @relation(fields: [Id_empresa], references: [Id_empresa])
 }
 
 model empresa {
-  id_empresa Int @id @default(autoincrement())
-  Tip_empresa String 
+  Id_empresa  Int          @id @default(autoincrement())
+  Tip_empresa String
   Nom_empresa String
-  Direccion String
-  Correo String
-  usuarios usuarios[] // Opposite relation field added
+  Tel_empresa Int
+  Correo_empresa String @unique
+  Direccion   String
 
+  usuarios     usuarios[]
   patrocinador patrocinador[]
-}  
+}
 
 model ruta_servicio {
   Id_ruta_servicio Int @id @default(autoincrement())
-  Id_ruta Int
-  Id_servicio Int
-  ruta ruta @relation(fields: [Id_ruta], references: [Id_ruta])
+  Id_ruta          Int
+  Id_servicio      Int
+
+  ruta     ruta     @relation(fields: [Id_ruta], references: [Id_ruta])
   servicio servicio @relation(fields: [Id_servicio], references: [Id_servicio])
 }
 
 model servicio {
-  Id_servicio Int @id @default(autoincrement())
-  Direccion String
+  Id_servicio   Int          @id @default(autoincrement())
+  Direccion     String
   ruta_servicio ruta_servicio[]
-  parada parada[]
+  parada        parada[]
 }
 
 model parada {
-  Id_parada Int @id @default(autoincrement())
-  Direccion String
-  Barrio String
-  servicio servicio @relation(fields: [Id_parada], references: [Id_servicio])
+  Id_parada   Int      @id @default(autoincrement())
+  Direccion   String
+  Barrio      String
+  Id_servicio Int
+
+  servicio servicio @relation(fields: [Id_servicio], references: [Id_servicio])
 }

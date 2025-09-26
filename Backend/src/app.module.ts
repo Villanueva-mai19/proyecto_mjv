@@ -10,9 +10,10 @@ import { AsesorRutaModule } from './asesor_ruta/asesor_ruta.module';
 import { ParadaModule } from './parada/parada.module';
 import { PatrocinadorModule } from './patrocinador/patrocinador.module';
 import { RutaServicioModule } from './ruta_servicio/ruta_servicio.module';
+import { RolesModule } from './roles/roles.module';
 
 @Module({
-  imports: [RutaModule, PrismaModule, UsuariosModule, ServicioModule, EmpresaModule, AsesorRutaModule, ParadaModule, PatrocinadorModule, RutaServicioModule],
+  imports: [RutaModule, PrismaModule, UsuariosModule, ServicioModule, EmpresaModule, AsesorRutaModule, ParadaModule, PatrocinadorModule, RutaServicioModule, RolesModule],
   controllers: [AppController],
   providers: [AppService],
 })

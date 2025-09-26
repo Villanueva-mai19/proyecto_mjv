@@ -1,1 +1,4 @@
-export class CreateParadaDto {}
+export class CreateParadaDto {
+    Direccion: string;
+    Barrio: string;
+}

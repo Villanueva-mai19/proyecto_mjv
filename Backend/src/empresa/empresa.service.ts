@@ -19,26 +19,26 @@ export class EmpresaService {
 
   findAll() {
     return this.prisma.empresa.findMany({
-      orderBy: [{id_empresa: 'asc' }]
+      orderBy: [{Id_empresa: 'asc' }]
     })
   }
 
   findOne(id: number) {
     return this.prisma.empresa.findFirst({
-      where: { id_empresa: id }
+      where: { Id_empresa: id }
     }) 
   }
 
   async update(id: number, body: any) {
     return await this.prisma.empresa.update({
-      where: { id_empresa: id },
+      where: { Id_empresa: id },
       data: body
     });
   }
 
   async remove(id: number) {
     await this.prisma.empresa.delete({
-      where: { id_empresa: id }
+      where: { Id_empresa: id }
     })
     return {
       "exito": true,

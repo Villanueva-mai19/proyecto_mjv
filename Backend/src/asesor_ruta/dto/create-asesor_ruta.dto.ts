@@ -1,1 +1,4 @@
-export class CreateAsesorRutaDto {}
+export class CreateAsesorRutaDto {
+    Id_usuario: number;
+    Codigo: string;
+}
